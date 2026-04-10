@@ -1,0 +1,50 @@
+
+.container{
+    width: 140px;
+    border: 2px solid black;
+    padding: 5px;
+    background-color: rgb(208, 211, 214);
+}
+
+button{
+    background-color: black;
+    color: beige;
+}
+
+#screen{
+    height: 15px;
+    width: 120px;
+    margin: auto;
+    padding:3px;
+    border: 2px solid black;
+    background-color: white;
+    color: rgb(43, 41, 41);
+}
+
+#operators{
+    padding: 10px;
+    display:flex;
+    justify-content: center;
+    gap:4px;
+}
+
+#number-container{
+    width: 120px;
+    border: 1px solid black;
+    background-color: rgb(234, 232, 229);
+    padding:5px;
+    margin: auto;
+    display:flex;
+    gap:4px;
+    flex-wrap: wrap;
+}
+
+.signo{
+    font-weight: 600;
+    font-size: medium;
+}
+
+.clearBtn{
+    width: 100%;
+    margin: auto;
+}
