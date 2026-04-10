@@ -1,6 +1,7 @@
 let a;
 let b;
 let operator;
+let justCalculated = false;
 const screenDiv = document.querySelector("#screen");
 const btns = document.querySelectorAll("button");
 
@@ -8,19 +9,30 @@ btns.forEach((button) => {
     button.addEventListener("click", (e) => {
         const btn = e.currentTarget.dataset.id;
         const isOperator = ["+", "-", "x", "/"].includes(btn);
+        const result = operate(a, b, operator);
 
         if (!isOperator && btn !== "="){
             if (!operator){
                 a = (a || "") + btn;
                 screenDiv.textContent = a;
-            } else {
+            } else if (a && operator == "/" && btn == "0"){
+                alert("We can't divide by 0");
+            } else { 
                 b = (b || "") + btn;
-                screenDiv.textContent = `${a} ${operator} ${b}`;
+                screenDiv.textContent = fitScreen(`${a} ${operator} ${b}`);
             } 
+        }
+
+        if (justCalculated && !isOperator && btn !== "="){
+            a = btn;
+            b = ""
+            operator = ""
+            screenDiv.textContent = a;
+            justCalculated = false;
         } 
+        
         if (isOperator) {
             if (a && b && operator) {
-                const result = operate(a, b, operator);
                 a = result;
                 b = "";
             }
@@ -29,13 +41,27 @@ btns.forEach((button) => {
         }
 
         if (btn === "=" && a && b && operator){
-            const result = operate(a,b,operator);
-            screenDiv.textContent = result;
+            screenDiv.textContent = (Number(result).toFixed(2));
             a = result;
+            justCalculated = true;
         }
-        console.log(btn); 
+
+        if (btn === "clear"){
+            clearScreen(a,b,operator);
+        }
     });
 });
+
+function fitScreen(text) {
+    return String(text).slice(0, 17);
+}
+
+function clearScreen(a,b,operator){
+    a = "";
+    b = "";
+    operator = "";
+    screenDiv.textContent = "";
+}
 
 const operate = (a,b,operator) => {
     a = Number(a);
@@ -71,24 +97,3 @@ const divide = function(a,b) {
 	return a / b;
 };
 
-// const sum = function(arr) {
-// 	return arr.reduce((sum, arr) => {return sum + arr;}, 0)
-// };
-
-// const multiply = function(arr) {
-//   return arr.reduce((total, value) => {return total * value;}, 1);
-// };
-
-// const power = function(a,b) {
-// 	return a ** b;
-// };
-
-// const factorial = function(n) {
-//   let result = 1;
-//   let i = 1;
-// 	while(i <= n){
-//     result = result * i;
-//     i++;
-//   }
-//   return result;
-// };
