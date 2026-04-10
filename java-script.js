@@ -11,6 +11,19 @@ btns.forEach((button) => {
         const isOperator = ["+", "-", "x", "/"].includes(btn);
         const result = operate(a, b, operator);
 
+        if (btn === ".") {
+            if (!operator){
+                if ((a || "").includes(".")) return;
+                if (!a) a = "0";
+                screenDiv.textContent = a;
+            }  
+            if (operator){
+                if ((b || "").includes(".")) return;
+                if (!b) b = "0";
+                screenDiv.textContent = b;
+            }
+        };
+
         if (!isOperator && btn !== "="){
             if (!operator){
                 a = (a || "") + btn;
