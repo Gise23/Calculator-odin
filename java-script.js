@@ -24,6 +24,20 @@ btns.forEach((button) => {
             }
         };
 
+        if (btn == "backSpace"){
+            if (b){
+                b = b.slice(0, -1);
+                screenDiv.textContent = fitScreen(`${a} ${operator} ${b}`);;
+            } else if (operator){
+                operator = ""
+                screenDiv.textContent = a;
+            } else if (a){
+                a = a.slice(0, -1);
+                screenDiv.textContent = a;
+            }
+            return;
+        }
+
         if (!isOperator && btn !== "="){
             if (!operator){
                 a = (a || "") + btn;

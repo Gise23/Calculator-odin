@@ -45,6 +45,10 @@ button{
 }
 
 .clearBtn{
-    width: 100%;
+    width: 70%;
     margin: auto;
+}
+
+.backSpace{
+    width: 30%;
 }
